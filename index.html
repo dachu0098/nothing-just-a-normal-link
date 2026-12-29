@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A little something for you</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914;color:#b9f7ff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 55%,#142344 0,#080e20 48%,#030610 100%)}
+#scene{position:relative;width:100vw;height:100vh;overflow:hidden}
+#code{position:absolute;inset:0;opacity:.72;overflow:hidden;color:#70d8d0;font-size:clamp(10px,1.5vw,15px);line-height:1.7;white-space:pre-wrap;word-break:break-all;padding:5vh 4vw;text-shadow:0 0 8px #48d9ce;transition:opacity 1.4s}
+#code:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#071020aa 50%,transparent);pointer-events:none}
+#message{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-family:Georgia,serif;font-size:clamp(32px,8vw,76px);font-weight:bold;letter-spacing:.04em;text-align:center;white-space:nowrap;color:#fff4fc;opacity:0;text-shadow:0 0 8px #ff8fd1,0 0 24px #ff4db8,0 0 55px #ff299e;transition:opacity 1.3s}
+#message.show{opacity:1}
+#bouquet{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity 1.5s}
+#bouquet.show{opacity:1}
+svg{width:min(88vw,560px);height:min(82vh,560px);overflow:visible;filter:drop-shadow(0 0 18px #ff8acb55)}
+.flower{transform-box:fill-box;transform-origin:center;animation:bloom 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bloom{from{transform:scale(.05) rotate(-35deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#hint{position:absolute;bottom:18px;width:100%;text-align:center;color:#8ca2c5;font:12px system-ui;letter-spacing:.12em;opacity:.7}
+</style>
+</head>
+<body>
+<div id="scene">
+<div id="code"></div>
+<div id="message">for you cutie</div>
+<div id="bouquet">
+<svg viewBox="0 0 520 500" role="img" aria-label="A glowing bouquet of pink and purple flowers">
+<defs>
+<radialGradient id="pink"><stop stop-color="#fff5fb"/><stop offset=".45" stop-color="#ff9bd0"/><stop offset="1" stop-color="#d83f9b"/></radialGradient>
+<radialGradient id="lav"><stop stop-color="#fff"/><stop offset=".5" stop-color="#c5a5ff"/><stop offset="1" stop-color="#7754d6"/></radialGradient>
+<linearGradient id="stem" x2="1" y2="0"><stop stop-color="#246b58"/><stop offset=".5" stop-color="#8cdaa0"/><stop offset="1" stop-color="#1d594b"/></linearGradient>
+</defs>
+<!-- stems -->
+<g fill="none" stroke="url(#stem)" stroke-width="5" stroke-linecap="round">
+<path d="M255 430 Q205 300 130 160"/><path d="M260 430 Q260 280 255 125"/><path d="M265 430 Q320 290 390 165"/><path d="M250 430 Q170 330 185 225"/><path d="M270 430 Q350 330 340 235"/>
+</g>
+<!-- leaves -->
+<g fill="#3c9b70" stroke="#8bd9a0" stroke-width="1.5">
+<path d="M218 340 Q145 315 155 270 Q215 283 218 340"/><path d="M290 350 Q370 315 365 270 Q305 292 290 350"/><path d="M235 290 Q175 250 185 215 Q237 239 235 290"/><path d="M285 285 Q330 230 315 200 Q270 239 285 285"/>
+</g>
+<!-- flowers -->
+<g class="flower" style="animation-delay:.1s" transform="translate(130 150)">
+<g fill="url(#pink)"><ellipse cy="-35" rx="19" ry="34"/><ellipse cy="-35" rx="19" ry="34" transform="rotate(60)"/><ellipse cy="-35" rx="19" ry="34" transform="rotate(120)"/><ellipse cy="-35" rx="19" ry="34" transform="rotate(180)"/><ellipse cy="-35" rx="19" ry="34" transform="rotate(240)"/><ellipse cy="-35" rx="19" ry="34" transform="rotate(300)"/></g><circle r="14" fill="#ffd76a"/><circle r="5" fill="#a85a2b"/>
+</g>
+<g class="flower" style="animation-delay:.25s" transform="translate(255 115)">
+<g fill="url(#lav)"><ellipse cy="-34" rx="18" ry="32"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(45)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(90)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(135)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(180)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(225)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(270)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(315)"/></g><circle r="13" fill="#ffe18a"/>
+</g>
+<g class="flower" style="animation-delay:.4s" transform="translate(390 160)">
+<g fill="url(#pink)"><ellipse cy="-34" rx="18" ry="32"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(60)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(120)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(180)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(240)"/><ellipse cy="-34" rx="18" ry="32" transform="rotate(300)"/></g><circle r="13" fill="#ffe18a"/>
+</g>
+<g class="flower" style="animation-delay:.55s" transform="translate(185 225)">
+<g fill="url(#lav)"><ellipse cy="-28" rx="15" ry="26"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(60)"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(120)"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(180)"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(240)"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(300)"/></g><circle r="11" fill="#ffe18a"/>
+</g>
+<g class="flower" style="animation-delay:.7s" transform="translate(340 235)">
+<g fill="url(#pink)"><ellipse cy="-28" rx="15" ry="26"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(60)"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(120)"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(180)"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(240)"/><ellipse cy="-28" rx="15" ry="26" transform="rotate(300)"/></g><circle r="11" fill="#ffe18a"/>
+</g>
+<!-- wrap -->
+<path d="M165 330 Q260 365 355 330 L315 465 Q260 490 205 465Z" fill="#e9b8d5" fill-opacity=".85" stroke="#fff0fa" stroke-width="3"/>
+<path d="M165 330 Q260 385 355 330 L335 375 Q260 420 185 375Z" fill="#f8d7e9" stroke="#fff" stroke-width="2"/>
+<path d="M260 392 Q225 425 245 450 Q260 468 275 450 Q295 425 260 392Z" fill="#bd397d" stroke="#ffd6ed" stroke-width="2"/>
+<path d="M260 400 Q225 375 220 398 Q220 420 260 420 Q300 420 300 398 Q295 375 260 400Z" fill="#ff82bc" stroke="#ffd6ed" stroke-width="2"/>
+</svg>
+</div>
+<div id="hint">A LITTLE SOMETHING FOR YOU ✦</div>
+</div>
+<script>
+const code=document.getElementById('code');
+const lines=[
+'const littleGift = {','  message: "for you cutie",','  madeWith: "a little bit of code",','  colors: ["rose", "lavender", "gold"],','};',
+'function makeItBloom(gift) {','  const light = compile(gift.message);','  return light.into("flowers");','}',
+'while (dreaming) {','  createSomethingLovely();','  let petals = [];','  petals.push("🌸");','  petals.push("✿");','}',
+'// every little pixel finds its place','// and every line becomes a petal','render(littleGift);'
+];
+let count=0;
+const timer=setInterval(()=>{code.textContent+=lines[count%lines.length]+'\n';count++;if(count>44){clearInterval(timer);setTimeout(()=>{code.style.opacity='0';document.getElementById('message').classList.add('show')},500);setTimeout(()=>{document.getElementById('message').classList.remove('show');document.getElementById('bouquet').classList.add('show');document.getElementById('hint').textContent='✦ JUST FOR YOU ✦'},3400)}},95);
+</script>
+</body>
+</html>
